@@ -5,4 +5,5 @@ if (EAS_BUILD_PLATFORM === 'ios' && EAS_BUILD_PROFILE === 'production') {
     console.error('Set EXPO_PUBLIC_DEMO_EMAIL in EAS production before signing iOS. See store/review-notes.md.');
     process.exit(1);
   }
+  require('./check-auth.cjs')().catch(error => { console.error(error.message); process.exitCode = 1; });
 }
