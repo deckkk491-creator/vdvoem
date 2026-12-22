@@ -22,26 +22,25 @@ Contact: deckkk491-creator, deckkk491@gmail.com, phone: `[+7 XXX XXX-XX-XX]`
 ```
 Hello, and thank you for reviewing Vmeste («Вместе», Russian for "together"). The app's interface is in Russian; button names are given below in Russian with an English gloss.
 
-Vmeste is a private shared space for a couple or a family: movies and series to watch together, recipes saved from links, weekend outing ideas, a shared calendar with tasks, a shared savings jar, a shopping list by category and personal wishlists. Members add items and like each other's items.
+Vmeste is a private shared planner for couples and families.
 
 SIGN-IN
-Regular users sign in without a password: they enter an email and receive a one-time code or link by email. Because a reviewer cannot receive that email, we prepared a demo account:
-- Email: [DEMO_EMAIL]
-- Access code: [DEMO_ACCESS_CODE]
+Regular users sign in by email code or link. Reviewers do not need mailbox access.
+Use the credentials provided in the Sign-in Information fields.
 On the first screen enter the email and tap «Получить письмо» (Get email). No email is sent for this account. On the next screen type the access code into «Код доступа» (Access code) and tap «Войти» (Sign in).
 
-The demo account is already a member of a sample space, «Аня и Миша (демо)», together with a second demo member, with sample data (the tabs «Календарь», «Кино», «Еда», «Выходные», «Покупки» and «Мы»).
+The reviewer belongs to «Аня и Миша (демо)», a sample space with two members.
 
 INVITE-CODE FLOW
 Spaces are private and invite-only. A member creates a space, the app shows an invite code, and the other person enters this code in the app to join.
-To test joining, use this invite code: [DEMO_INVITE_CODE]
+To test joining, enter this invite code: [DEMO_INVITE_CODE]
 Path: «Мы» tab → «Настройки» (Settings) → «Добавить ещё пространство» (Add another space) → enter the code → «Присоединиться» (Join). You can also create a new space there and see its invite code. The code of the current space can be replaced in Settings with «Сменить код» (Change code); the old code stops working immediately.
 
 FEATURES TO CHECK
 - Add an item in any section (for example a movie) and like an item.
 - Wishlists («Мы» tab → «Вишлисты»): open the other member's wishlist and tap «Я подарю» (I'll gift this). This mark is hidden from the wishlist owner.
 - Savings jar («Копилка»): a manual tracker only. The app does not process payments or connect to banks.
-- 2-2-2 rule («Мы» tab → «Правило 2-2-2»): date night every 2 weeks, a new place every 2 months, a new country every 2 years; the couple can change the rhythm. When enabled, the app asks for notification permission and schedules LOCAL notifications. No remote push. Country ideas show landmark photos from Wikimedia Commons (free licences, author credited on each photo).
+- «Мы» → «Правило 2-2-2»: set a schedule for dates and trips. Notifications are local.
 - «Календарь» tab: shared events, tasks («Я сделаю», I'll do it, to take a task) and important dates. The optional switch «Добавлять в календарь iPhone» (Add to iPhone Calendar) writes events to a separate «Вместе» calendar on the device; calendar permission is asked only when the user turns it on.
 - There is no chat or messaging feature. Members share planning content only (lists, events, photos attached to entries).
 - Budget («Мы» → «Бюджет»): members can enter amounts manually or use the camera to scan a receipt QR code for its amount, date and time. No bank connection is needed.
@@ -81,7 +80,7 @@ Contact: deckkk491@gmail.com
    eas env:create --name EXPO_PUBLIC_DEMO_EMAIL --value <демо-почта> --environment production --environment preview --visibility plaintext
    ```
    Для проверки в Expo Go добавьте строку `EXPO_PUBLIC_DEMO_EMAIL=<демо-почта>` в `.env`. Без этой переменной демо-входа в приложении нет. Сама почта попадает в сборку и видна, а код доступа нигде в приложении не хранится: он только в Supabase и в App Store Connect.
-6. **Заполните App Store Connect:** поля *User name* и *Password* из таблицы выше и блок Notes с подставленными `[DEMO_EMAIL]`, `[DEMO_ACCESS_CODE]`, `[DEMO_INVITE_CODE]`, `[+7 XXX XXX-XX-XX]`.
+6. **Заполните App Store Connect:** поля *User name* и *Password* из таблицы выше и блок Notes с кодом [DEMO_INVITE_CODE]. Контактный телефон укажите отдельно. Для демо используйте только выделенные аккаунты. Скрипт остановится при обнаружении других пространств у них.
 7. **После одобрения** можно убрать переменную из следующих сборок и удалить демо-пользователей: тогда демо-вход исчезнет.
 
 Проверка перед отправкой: поставьте сборку через TestFlight на чистый телефон, войдите демо-почтой и кодом доступа, убедитесь, что во всех вкладках есть данные, затем вступите в запасное пространство по коду.

@@ -13,7 +13,7 @@ App Store Connect field lengths
 | Subtitle | 30 | 30 | OK |
 | Promotional text | 145 | 170 | OK |
 | Description | 1617 | 4000 | OK |
-| Keywords | 98 | 100 | OK |
+| Keywords | 97 | 100 | OK |
 | What's New (1.0) | 235 | 4000 | OK |
 | Keywords format | 13 words | — | OK |
 <!-- counts:end -->
@@ -77,7 +77,7 @@ Questions and feedback: deckkk491@gmail.com
 Words already in the name and subtitle (couple, family, plans, movies, recipes, shopping, list) are indexed by Apple, so they are not repeated here.
 
 <!-- field:keywords -->
-relationship,date,night,wishlist,gift,savings,weekend,ideas,shared,partner,together,grocery,series
+relationship,date,night,wishlist,gift,savings,weekend,ideas,shared,partner,budget,calendar,series
 <!-- /field -->
 
 ## What's New (version 1.0)

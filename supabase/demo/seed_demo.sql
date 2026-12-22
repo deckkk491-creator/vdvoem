@@ -22,8 +22,7 @@
 --  Для скриншотов магазина: впишите свою почту в v_viewer_email — вас добавят участником
 --  демо-пространства, и его можно будет открыть со своего телефона (переключатель пространств).
 --
---  Скрипт не трогает чужие данные: удаляются только пространства, созданные демо-ревьюером,
---  и демо-пространство партнёра. Требует миграции 0001–0005.
+--  Только для двух выделенных тестовых аккаунтов. Требует миграции 0001–0007.
 -- =====================================================================
 do $$
 declare
@@ -53,14 +52,26 @@ begin
   if v_b is null then raise exception 'Пользователь % не найден: создайте его в Authentication → Users', v_partner_email; end if;
   if v_a = v_b then raise exception 'Почты ревьюера и партнёра должны быть разными'; end if;
 
+  -- Отказываемся менять профили или данные, если у выбранных аккаунтов есть обычные пространства.
+  if exists (
+    select 1 from public.spaces s
+    where (s.created_by in (v_a, v_b) or exists (
+      select 1 from public.space_members m where m.space_id = s.id and m.user_id in (v_a, v_b)
+    )) and not (
+      (s.name = c_main_name and (s.created_by is null or s.created_by in (v_a, v_b)))
+      or (s.name = c_spare_name and s.created_by is not distinct from v_b)
+    )
+  ) then
+    raise exception 'У аккаунтов есть недемонстрационные пространства. Проверьте адреса и используйте отдельные аккаунты.';
+  end if;
+
   -- Чистим прошлые демо-данные. Пространства удаляются каскадом вместе с записями.
   -- Если ревьюер вступил в запасное пространство, возвращаем его в исходное состояние,
   -- иначе код нельзя было бы проверить второй раз.
   -- (Если ревьюер удалил аккаунт, у его пространства created_by обнуляется, поэтому ищем и по участию партнёра.)
-  delete from public.spaces where created_by = v_a;
   delete from public.spaces s
   where s.name = c_main_name
-    and (s.created_by = v_b or exists (select 1 from public.space_members m where m.space_id = s.id and m.user_id = v_b));
+    and (s.created_by in (v_a, v_b) or (s.created_by is null and exists (select 1 from public.space_members m where m.space_id = s.id and m.user_id = v_b)));
   select id into v_spare from public.spaces where created_by = v_b and name = c_spare_name;
   if v_spare is not null then
     delete from public.space_members where space_id = v_spare and user_id <> v_b;
