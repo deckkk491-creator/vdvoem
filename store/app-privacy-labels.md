@@ -41,7 +41,7 @@ Note on "Other Financial Info": Apple means things like salary or debts. The Bud
 
 ## Step 3. For EACH ticked type, answer the same way
 
-Applies to Email Address, Name, Other User Content, Emails or Text Messages, Photos or Videos, Audio Data and User ID.
+Applies to Email Address, Name, Other User Content, Photos or Videos, Other Financial Info and User ID.
 
 | Question | Answer |
 |---|---|
@@ -71,7 +71,7 @@ Applies to Email Address, Name, Other User Content, Emails or Text Messages, Pho
 ## Privacy manifest (PrivacyInfo.xcprivacy)
 
 - `NSPrivacyTracking` → `false`.
-- `NSPrivacyCollectedDataTypes` → EmailAddress, Name, OtherUserContent, EmailsOrTextMessages, PhotosorVideos, AudioData, UserID; each `Linked = true`, `Tracking = false`, purpose `AppFunctionality`.
+- `NSPrivacyCollectedDataTypes` → EmailAddress, Name, OtherUserContent, PhotosorVideos, OtherFinancialInfo, UserID; each `Linked = true`, `Tracking = false`, purpose `AppFunctionality`.
 - Required Reason APIs: `NSPrivacyAccessedAPICategoryUserDefaults` → `CA92.1` (AsyncStorage / session storage).
 
-Expo/React Native: set these under `ios.privacyManifests` in `app.json`.
+Expo/React Native: configured under `ios.privacyManifests` in `app.json`.

@@ -9,7 +9,8 @@
     "android": "expo start --android",
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
-    "icons": "python3 scripts/make_icons.py"
+    "icons": "python3 scripts/make_icons.py",
+    "eas-build-pre-install": "node scripts/check-ios-review.cjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",

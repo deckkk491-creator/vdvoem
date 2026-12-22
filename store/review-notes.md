@@ -30,7 +30,7 @@ Regular users sign in without a password: they enter an email and receive a one-
 - Access code: [DEMO_ACCESS_CODE]
 On the first screen enter the email and tap «Получить письмо» (Get email). No email is sent for this account. On the next screen type the access code into «Код доступа» (Access code) and tap «Войти» (Sign in).
 
-The demo account is already a member of a sample space, «Аня и Миша (демо)», together with a second demo member, so all sections contain sample data (the tabs «Календарь», «Кино», «Еда», «Выходные», «Покупки» and «Мы»).
+The demo account is already a member of a sample space, «Аня и Миша (демо)», together with a second demo member, with sample data (the tabs «Календарь», «Кино», «Еда», «Выходные», «Покупки» and «Мы»).
 
 INVITE-CODE FLOW
 Spaces are private and invite-only. A member creates a space, the app shows an invite code, and the other person enters this code in the app to join.
@@ -44,7 +44,9 @@ FEATURES TO CHECK
 - 2-2-2 rule («Мы» tab → «Правило 2-2-2»): date night every 2 weeks, a new place every 2 months, a new country every 2 years; the couple can change the rhythm. When enabled, the app asks for notification permission and schedules LOCAL notifications. No remote push. Country ideas show landmark photos from Wikimedia Commons (free licences, author credited on each photo).
 - «Календарь» tab: shared events, tasks («Я сделаю», I'll do it, to take a task) and important dates. The optional switch «Добавлять в календарь iPhone» (Add to iPhone Calendar) writes events to a separate «Вместе» calendar on the device; calendar permission is asked only when the user turns it on.
 - There is no chat or messaging feature. Members share planning content only (lists, events, photos attached to entries).
-- Photos: the photo library / camera permission is asked only when the user attaches a picture («Фото из галереи» / «Сделать фото»).
+- Budget («Мы» → «Бюджет»): members can enter amounts manually or use the camera to scan a receipt QR code for its amount, date and time. No bank connection is needed.
+- Photos: members can choose a library image or use the camera to attach a picture to an entry.
+- Event reminders and work schedules are available in the calendar. Reminders use local notifications.
 
 ACCOUNT DELETION
 «Мы» tab → «Настройки» (Settings) → «Удалить аккаунт» (Delete account) → confirm. This permanently deletes the account, profile, likes, wishlist and uploaded files of the user (Guideline 5.1.1(v)). Shared entries that the user added to a space (movies, recipes, events, savings) stay for the remaining member without the user's name.
@@ -67,7 +69,7 @@ Contact: deckkk491@gmail.com
 
 Всё делается один раз; повторять нужно только пункт 4, если ревьюер удалит аккаунт.
 
-1. **Придумайте почту и код доступа.** Почта может быть любой, письма на неё не уходят (например, `review@вашдомен`). Код доступа: 20+ случайных символов (менеджер паролей), нигде больше не используйте.
+1. **Придумайте почту и код доступа.** Используйте отдельный адрес под вашим контролем. Код доступа: 20+ случайных символов (менеджер паролей), нигде больше не используйте.
 2. **Разрешите эти почты.** Новые аккаунты принимаются только с российской почтой (миграция 0007). Если демо-почты другие, сначала внесите их в исключения в SQL Editor: `insert into public.signup_allowed_emails (email, note) values ('почта-ревьюера', 'демо Apple'), ('почта-партнёра', 'демо Apple');` Ревьюер входит по коду доступа, поэтому ограничение его вход не затрагивает.
    **Создайте двух пользователей** в Supabase: *Authentication → Users → Add user → Create new user*, отметьте *Auto Confirm User*.
    - ревьюер: почта из п. 1 и код доступа как пароль;
@@ -89,11 +91,11 @@ Contact: deckkk491@gmail.com
 - [ ] Demo login works from a clean TestFlight install (email + access code, no email needed) and every tab shows sample data.
 - [ ] The demo invite code from the seed script is in the Notes and the join flow works with it.
 - [ ] Account deletion is easy to find («Мы» → «Настройки» → «Удалить аккаунт») and actually deletes data.
-- [ ] Notification permission is asked only when the user turns on the 2-2-2 rule, not at first launch.
-- [ ] Calendar permission is asked only when the user turns on «Добавлять в календарь iPhone»; photo/camera permission only when attaching a photo.
+- [ ] Notification permission is asked when enabling reminders or the 2-2-2 rule.
+- [ ] Calendar permission is asked only when the user turns on «Добавлять в календарь iPhone»; check the photo picker, camera capture and receipt scanning separately.
 - [ ] Recipe links open in Safari / SFSafariViewController.
 - [ ] Privacy Policy URL is also linked inside the app (Settings/Profile).
-- [ ] UGC (Guideline 1.2): leaving a space, removing a member and reporting a message are all in place and listed in the Notes.
-- [ ] Sign in with Apple is **not** required: the app offers only its own email sign-in, no third-party/social login (Guideline 4.8).
+- [ ] UGC (Guideline 1.2): leaving a space, removing a member and contacting support about abuse are all in place and listed in the Notes.
+- [ ] Verify the iOS build offers only first-party email login. Yandex ID stays on Android (Guideline 4.8).
 - [ ] `exp://**` removed from Redirect URLs in Supabase before release.
 - [ ] No placeholder text or debug screens in the build.

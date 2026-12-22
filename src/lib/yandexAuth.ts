@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
-import { Alert } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import { YANDEX_CALLBACK_PAGE, YANDEX_CLIENT_ID } from './env';
 import { humanError, supabase } from './supabase';
 
@@ -11,10 +11,10 @@ import { humanError, supabase } from './supabase';
  *    по ссылке vdvoem://yandex-callback (в Expo Go — exp://…/--/yandex-callback).
  * 3. Токен проверяет функция yandex-signin на сервере и выдаёт одноразовый токен входа.
  *
- * Кнопка показывается, только если задан EXPO_PUBLIC_YANDEX_CLIENT_ID.
+ * В iOS используем вход по почте до появления равноценной альтернативы Яндекс ID (App Review 4.8).
  * Ошибки показываем через Alert: экран входа за это время может пересоздаться (Android открывает приложение по ссылке).
  */
-export const yandexSignInAvailable = YANDEX_CLIENT_ID !== '';
+export const yandexSignInAvailable = Platform.OS !== 'ios' && YANDEX_CLIENT_ID !== '';
 
 const APP_RETURN_URL = Linking.createURL('yandex-callback');
 

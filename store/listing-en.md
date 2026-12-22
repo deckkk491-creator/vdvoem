@@ -1,10 +1,10 @@
 # Vmeste — App Store listing (English)
 
-Bundle: `com.deckkk491.vdvoem` · Version: 1.0 · Developer: deckkk491-creator
+Bundle: `com.deckkk491.vdvoem` · Version: 1.0.0 · Developer: deckkk491-creator
 
 The app's primary name is «Вместе» (Russian for "together"). For the English localization the name is transliterated so it stays recognizable.
 
-Character counts (script `../tools/count_listing.py`, counts Unicode characters the way App Store Connect does):
+App Store Connect field lengths
 
 <!-- counts:start -->
 | Field | Chars | Limit | Status |
@@ -12,7 +12,7 @@ Character counts (script `../tools/count_listing.py`, counts Unicode characters 
 | App name | 29 | 30 | OK |
 | Subtitle | 30 | 30 | OK |
 | Promotional text | 145 | 170 | OK |
-| Description | 1641 | 4000 | OK |
+| Description | 1617 | 4000 | OK |
 | Keywords | 98 | 100 | OK |
 | What's New (1.0) | 235 | 4000 | OK |
 | Keywords format | 13 words | — | OK |
@@ -44,7 +44,7 @@ A shared calendar, movies, recipes, shopping and budget for a couple, a family o
 Vmeste is a shared space for a couple, a family or a group of friends. Calendar, movie-night picks, recipes, weekend ideas, the shopping list, a budget and wishlists — in one app, for everyone at once.
 
 GETTING STARTED
-• Sign in with Yandex ID or your email: you'll get a code, no password needed.
+• Enter your email to receive a one-time sign-in code.
 • Create a space and send your people an invite code — or join someone else's space with theirs.
 
 SECTIONS
