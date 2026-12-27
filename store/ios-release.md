@@ -1,6 +1,6 @@
 # Вместе 1.0.0 для iPhone
 
-Исходный проект — deckkk491-creator/vdvoem. Ветка release/ios-1.0.0. Bundle ID — com.deckkk491.vdvoem. В Expo используется проект deckkk491s-team/vdvoem и профиль production.
+Исходный проект — deckkk491-creator/vdvoem. Ветка main. Bundle ID — com.deckkk491.vdvoem. В Expo используется проект dududes-team/vdvoem (ID `7e7202d0-de49-42a1-92f8-cac9746beaad`) и профиль production.
 
 ## Перед сборкой
 

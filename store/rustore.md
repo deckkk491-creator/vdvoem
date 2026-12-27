@@ -16,7 +16,7 @@ cd ~/vdvoem && git checkout main && git pull && npm install
 npx eas-cli@latest login
 npx eas-cli@latest build -p android --profile production-apk
 ```
-- Проект уже создан на expo.dev (организация `deckkk491s-team`, slug `vdvoem`) и прописан в `app.json` (`owner`, `extra.eas.projectId`), поэтому `init` не нужен. Сборку можно запустить и без терминала: expo.dev → проект → GitHub → Build.
+- Проект уже создан на expo.dev (организация `dududes-team`, slug `vdvoem`, projectId `7e7202d0-de49-42a1-92f8-cac9746beaad`) и прописан в `app.json` (`owner`, `extra.eas.projectId`), поэтому `init` не нужен. Сборку можно запустить и без терминала: expo.dev → проект → GitHub → Build.
 - Сборка идёт в облаке ~15–20 минут, в конце — ссылка на `.apk`.
 - **Сразу после первой сборки:** `npx eas-cli@latest credentials -p android` → скачать резервную копию ключа (keystore) и хранить вне репозитория. Без этого ключа обновить приложение в RuStore будет нельзя.
 - Номер сборки (versionCode) EAS увеличивает сам (`autoIncrement`, `appVersionSource: remote`). Версия для людей — `version` в `app.json` (сейчас 1.0.0).
