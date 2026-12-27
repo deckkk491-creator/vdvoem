@@ -8,7 +8,7 @@
 
 ## 2. Сборка
 
-Без терминала: expo.dev → «Вместе» → Builds → **Build from GitHub** → Android, Git ref `main`, профиль `production-apk` → Confirm. Ключ подписи уже лежит в Expo (создан 27.11.2026, копия у владельца).
+Без терминала: expo.dev → «Вместе» → Builds → **Build from GitHub** → Android, Git ref `main`, профиль `production-apk` → Confirm. Ключ подписи уже лежит в Expo (создан 27.12.2026 в новой EAS-команде, копию нужно скачать владельцу).
 
 Или в терминале на Маке:
 ```bash
