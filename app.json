@@ -137,7 +137,8 @@
           "cameraPermission": "Камера нужна, чтобы сканировать QR-код чека для заполнения расхода или сделать фото для записи, например события или желания.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": false
