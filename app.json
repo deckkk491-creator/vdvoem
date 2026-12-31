@@ -75,8 +75,7 @@
             ]
           }
         ]
-      },
-      "buildNumber": "2"
+      }
     },
     "android": {
       "package": "com.deckkk491.vdvoem",
